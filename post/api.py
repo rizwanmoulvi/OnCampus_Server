@@ -146,6 +146,9 @@ def post_create_comment(request, pk):
 @api_view(['DELETE'])
 def post_delete(request, pk):
     post = Post.objects.filter(created_by=request.user).get(pk=pk)
+    user = request.user
+    user.posts_count = user.posts_count - 1
+    user.save()
     post.delete()
 
     return JsonResponse({'message': 'post deleted'})
