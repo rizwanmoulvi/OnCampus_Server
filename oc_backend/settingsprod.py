@@ -17,7 +17,7 @@ DEBUG = False
 
 ALLOWED_HOSTS = ['api.oncampus.in']
 
-WEBSITE_URL = 'http://api.oncampus.in'
+WEBSITE_URL = 'https://api.oncampus.in'
 
 
 # Application definition
