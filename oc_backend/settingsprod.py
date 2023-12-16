@@ -17,7 +17,7 @@ DEBUG = False
 
 ALLOWED_HOSTS = ['api.oncampus.in']
 
-WEBSITE_URL = 'http://api.oncampus.in'
+WEBSITE_URL = 'https://api.oncampus.in'
 
 
 # Application definition
@@ -48,11 +48,11 @@ REST_FRAMEWORK = {
 }
 
 CORS_ALLOWED_ORIGINS = [
-        "http://oncampus.in",
+        "https://oncampus.in",
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-        "http://oncampus.in",
+        "https://oncampus.in",
 ]
 
 INSTALLED_APPS = [
