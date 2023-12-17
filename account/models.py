@@ -64,7 +64,8 @@ class User(AbstractBaseUser, PermissionsMixin):
         if self.avatar:
             return settings.WEBSITE_URL + self.avatar.url
         else:
-            return 'https://picsum.photos/300/300'
+            name = self.name.replace(' ','+')
+            return f"https://eu.ui-avatars.com/api/?name={name}&size=300"
 
 class FriendshipRequest(models.Model):
     SENT = 'sent'

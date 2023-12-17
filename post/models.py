@@ -15,7 +15,7 @@ class Like(models.Model):
 
 class Comment(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    body = models.TextField(blank=True, null=True)
+    body = models.TextField(max_length=255, blank=True, null=True)
     created_by = models.ForeignKey(User, related_name='comments', on_delete=models.CASCADE)
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -40,7 +40,7 @@ class PostAttachment(models.Model):
 
 class Post(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    body = models.TextField(blank=True, null=True)
+    body = models.TextField(max_length=255, blank=True, null=True)
 
     attachments = models.ManyToManyField(PostAttachment, blank=True)
 
