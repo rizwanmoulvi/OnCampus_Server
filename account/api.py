@@ -18,7 +18,8 @@ def me(request):
         'id': request.user.id,
         'name': request.user.name,
         'email': request.user.email,
-        'avatar': request.user.get_avatar()
+        'avatar': request.user.get_avatar(),
+        'tld': request.user.tld
     })
 
 
