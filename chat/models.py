@@ -15,8 +15,16 @@ class Conversation(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     modified_at = models.DateTimeField(auto_now=True)
     
+    @staticmethod
+    def abbreviate_timesince(d):
+        ts = timesince(d).split(', ')[0]
+        abbreviations = {'minute': 'm', 'hour': 'h', 'day': 'd', 'week': 'w', 'month': 'mo', 'year': 'y'}
+        for word, abbrev in abbreviations.items():
+            ts = ts.replace(word, abbrev)
+        return ts
+
     def modified_at_formatted(self):
-       return timesince(self.created_at)
+        return self.abbreviate_timesince(self.created_at)
 
 
 class ConversationMessage(models.Model):
