@@ -1,3 +1,4 @@
 *.log
 temp/
 *.env
+/oc_backend/settings.py
