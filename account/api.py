@@ -1,7 +1,14 @@
 from django.conf import settings
-from django.contrib.auth.forms import PasswordChangeForm
+from django.contrib.auth.forms import PasswordChangeForm, PasswordResetForm
+from django.contrib.auth.tokens import default_token_generator
+from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
+from django.utils.encoding import force_bytes, force_str
 from django.core.mail import send_mail
 from django.http import JsonResponse
+from rest_framework.response import Response
+from django.conf import settings
+from django.contrib.auth import get_user_model
+from .forms import PasswordResetConfirmForm
 
 from rest_framework.decorators import api_view, authentication_classes, permission_classes
 
@@ -75,6 +82,78 @@ def signup(request):
 
     return JsonResponse({'message': message}, safe=False)
 
+@api_view(['POST'])
+@authentication_classes([])
+@permission_classes([])
+def forgot_password(request):
+    data = request.data
+    message = 'success'
+
+    form = PasswordResetForm(data={'email': data.get('email')})
+
+    if form.is_valid():
+        User = get_user_model()
+        try:
+            user = User.objects.get(email=data.get('email'))
+        except User.DoesNotExist:
+            return Response({'message': 'User does not exist'}, status=400)
+
+        token = default_token_generator.make_token(user)
+        uid = urlsafe_base64_encode(force_bytes(user.pk))
+
+        email_template = """
+        Hello {username},
+
+        You have requested a password reset. To reset your password, please click the link below:
+
+        {url}
+
+        Link valid for the next 1 hour.
+
+        If you did not make this request, please ignore this email.
+
+        Best,
+        OnCampus Team
+        """
+
+        url = f'{settings.WEBSITE_URL}/reset_password_confirm/{uid}/{token}/'
+
+        email_content = email_template.format(username=user.name, url=url)
+
+        send_mail(
+            "Password reset request",
+            email_content,
+            "oncampusconnect@hotmail.com",
+            [user.email],
+            fail_silently=False,
+        )
+    else:
+        message = form.errors.as_json()
+
+    print(message)
+
+    return Response({'message': message})
+
+@api_view(['POST'])
+@authentication_classes([])
+@permission_classes([])
+def reset_password_confirm(request, uidb64, token):
+    User = get_user_model()
+    try:
+        uid = force_str(urlsafe_base64_decode(uidb64))
+        user = User.objects.get(pk=uid)
+    except (TypeError, ValueError, OverflowError, User.DoesNotExist):
+        user = None
+
+    if user is not None and default_token_generator.check_token(user, token):
+        form = PasswordResetConfirmForm(user, request.data)
+        if form.is_valid():
+            form.save()
+            return Response({'message': 'Password has been reset.'})
+        else:
+            return Response({'errors': form.errors}, status=400)
+    else:
+        return Response({'error': 'Password reset failed.'}, status=400)
 
 @api_view(['GET'])
 def friends(request, pk):
@@ -147,6 +226,9 @@ def send_friendship_request(request, pk):
             return JsonResponse({'message': 'request already sent'})
     else:
         return JsonResponse({'message':'different campus'})
+    
+
+
 
 
 @api_view(['POST'])
@@ -167,3 +249,4 @@ def handle_request(request, pk, status):
     notification = create_notification(request, 'accepted_friendrequest', friendrequest_id=friendship_request.id)
 
     return JsonResponse({'message': 'friendship request updated'})
+
