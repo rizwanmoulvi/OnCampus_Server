@@ -13,6 +13,6 @@ urlpatterns = [
     path('api/chat/', include('chat.urls')),
     path('api/notifications/', include('notification.urls')),
     path('activateemail/', activateemail, name='activateemail'),
-    path('activateemail/', activateemail, name='activateemail'),
+    path('reset_password_confirm/', reset_password_confirm, name='reset_password_confirm'),
     path('admin/', admin.site.urls),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
