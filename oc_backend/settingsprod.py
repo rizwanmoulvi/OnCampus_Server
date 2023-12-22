@@ -49,10 +49,12 @@ REST_FRAMEWORK = {
 
 CORS_ALLOWED_ORIGINS = [
         "https://oncampus.in",
+        "https://api.oncampus.in",
 ]
 
 CSRF_TRUSTED_ORIGINS = [
         "https://oncampus.in",
+        "https://api.oncampus.in",
 ]
 
 INSTALLED_APPS = [
