@@ -12,7 +12,7 @@ class SignupForm(UserCreationForm):
 
     def clean_email(self):
         email = self.cleaned_data.get('email')
-        domain = ["lpu.in"]
+        domain = ["lpu.in","asu.edu"]
         if email and email.split('@')[-1] not in domain:
             raise ValidationError(f"Campus not registered")
         return email
