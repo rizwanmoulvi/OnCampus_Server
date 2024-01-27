@@ -22,13 +22,21 @@ WEBSITE_URL = 'https://api.oncampus.in'
 
 # Application definition
 
+#EMAIL_BACKEND = 'django_ses.SESBackend'
+#AWS_SES_ACCESS_KEY_ID = 'AKIAWR6QBTEIRBXWNEFW'  #AKIAWR6QBTEIQTNOCHXC
+#AWS_SES_SECRET_ACCESS_KEY = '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'  #BO7AALia6PCWNPYXwEIsByjJSUqC6P7I8puMhBUTS8kY
+#AWS_SES_REGION_NAME = 'ap-south-1'
+#AWS_SES_REGION_ENDPOINT = 'email-smtp.ap-south-1.amazonaws.com'
+#DEFAULT_FROM_EMAIL = 'oncampusconnect@hotmail.com'
+
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
-EMAIL_HOST = 'smtp-mail.outlook.com'
+EMAIL_HOST = 'smtp-mail.outlook.com' 
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'oncampusconnect@hotmail.com'
-EMAIL_HOST_PASSWORD = 'Rizwan1610#'
+EMAIL_HOST_USER = 'oncampusconnect@hotmail.com' 
+EMAIL_HOST_PASSWORD = 'ahuwutdkgnjdgmdd' 
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+
 
 AUTH_USER_MODEL = 'account.User'
 
@@ -119,6 +127,23 @@ DATABASES = {
         'PORT': ''
     }
 }
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {
+        'file': {
+            'level': 'DEBUG',
+            'class': 'logging.FileHandler',
+            'filename': 'debug.log',
+        },
+    },
+    'root': {
+        'handlers': ['file'],
+        'level': 'WARNING',
+    },
+}
+
 
 
 # Password validation

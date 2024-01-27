@@ -9,7 +9,7 @@ from rest_framework.response import Response
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from .forms import PasswordResetConfirmForm
-
+from logging import getLogger
 from rest_framework.decorators import api_view, authentication_classes, permission_classes
 
 from notification.utils import create_notification
@@ -36,6 +36,7 @@ def me(request):
 def signup(request):
     data = request.data
     message = 'success'
+    logger = getLogger(__name__)
 
     form = SignupForm({
         'email': data.get('email'),
@@ -67,14 +68,17 @@ def signup(request):
         url = f'{settings.WEBSITE_URL}/activateemail/?email={user.email}&id={user.id}'
 
         email_content = email_template.format(username=user.name, url=url)
-
-        send_mail(
-            "Please verify your email",
-            email_content,
-            "oncampusconnect@hotmail.com",
-            [user.email],
-            fail_silently=False,
-        )
+        
+        try:
+            send_mail(
+                "Please verify your email",
+                email_content,
+                "oncampusconnect@hotmail.com",
+                [user.email],
+                fail_silently=False,
+            )
+        except Exception as e:
+            logger.error(f"Failed to send email: {e}")
     else:
         message = form.errors.as_json()
 
